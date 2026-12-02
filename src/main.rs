@@ -42,9 +42,9 @@ fn main() {
     match args.as_slice() {
         ["help" | "--help" | "-h"] => print_usage(0, None),
 
-        ["list"] => list_tasks(&conn),
-        ["list", "help" | "--help" | "-h"] => print_usage(0, Some(Subcmd::List)),
-        ["list", ..] => fail(Some(Subcmd::List), "`list` takes no arguments"),
+        ["list" | "ls"] => list_tasks(&conn),
+        ["list" | "ls", "help" | "--help" | "-h"] => print_usage(0, Some(Subcmd::List)),
+        ["list" | "ls", ..] => fail(Some(Subcmd::List), "`list` takes no arguments"),
 
         ["add", "help" | "--help" | "-h"] => print_usage(0, Some(Subcmd::Add)),
         ["add", desc] => add_task(&conn, desc),
